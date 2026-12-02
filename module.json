@@ -1,0 +1,37 @@
+{
+  "id": "dc20-token-improvements",
+  "title": "DC20 V0.10.5 Token Improvements",
+  "description": "For the DC20 system version 0.10.7.1 (DC20 rulebook 0.10.5): NPC Stamina and Mana pools, level-based attack damage like DC20 V0.11, V0.11-style stamina and mana regeneration, and Saving Throw Points in place of Grit.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Tyler McGrew",
+      "url": "https://github.com/tylerzmcgrew"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.370"
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "dc20rpg",
+        "type": "system",
+        "compatibility": {
+          "minimum": "0.10.7.1",
+          "verified": "0.10.7.1"
+        }
+      }
+    ]
+  },
+  "url": "https://github.com/tylerzmcgrew/dc20-token-improvements",
+  "manifest": "https://github.com/tylerzmcgrew/dc20-token-improvements/releases/latest/download/module.json",
+  "download": "https://github.com/tylerzmcgrew/dc20-token-improvements/releases/download/v1.0.0/module.zip",
+  "bugs": "https://github.com/tylerzmcgrew/dc20-token-improvements/issues",
+  "changelog": "https://github.com/tylerzmcgrew/dc20-token-improvements/blob/main/CHANGELOG.md",
+  "license": "https://github.com/tylerzmcgrew/dc20-token-improvements/blob/main/LICENSE"
+}
