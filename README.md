@@ -69,6 +69,10 @@ If you used the older **DC20 NPC Mana & Stamina Points** module, disable it. Thi
 
 Open an issue at <https://github.com/tylerzmcgrew/dc20-token-improvements/issues> with your Foundry and DC20 system versions and any console errors (F12).
 
+## AI assistance
+
+This module was written with AI assistance (Claude, by Anthropic). The author describes what it should do, tests it in Foundry and maintains it.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
