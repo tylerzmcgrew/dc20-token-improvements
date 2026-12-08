@@ -1,10 +1,24 @@
 # DC20 V0.10.5 Token Improvements
 
-A Foundry VTT module for the **DC20 RPG** system (`dc20rpg`) that brings a few DC20 V0.11 ideas to the current rules and gives NPC tokens real resource pools.
-
 **Version 1.0.0** · Foundry VTT V13 / V14 · DC20 system **0.10.7.1** (rulebook 0.10.5)
 
+A Foundry VTT module for the **DC20 RPG** system (`dc20rpg`) that brings a few DC20 V0.11 ideas to the current rules and gives NPC tokens real resource pools.
+
 The "0.10.5" in the name is the DC20 rulebook version this module is built for. It brings V0.11 ideas to the current rules, so once DC20 V0.11 and its Foundry system update are released, this module will become outdated and is not needed anymore. Until then, anyone who wants these changes can use it.
+
+## Installation
+
+In Foundry, go to **Add-on Modules → Install Module** and paste this into **Manifest URL**:
+
+```
+https://github.com/tylerzmcgrew/dc20-token-improvements/releases/latest/download/module.json
+```
+
+Or download `dc20-token-improvements.zip` from the [latest release](https://github.com/tylerzmcgrew/dc20-token-improvements/releases/latest) and unzip it into a folder named `dc20-token-improvements` inside your Foundry `Data/modules/` folder (the folder name must match, or Foundry will not update it).
+
+Enable **DC20 V0.10.5 Token Improvements** in your world.
+
+If you used the older **DC20 NPC Mana & Stamina Points** module, disable it. This module replaces it. NPCs that already have its Stamina and Mana keep their values.
 
 ## Features
 
@@ -36,17 +50,15 @@ Companions with no level of their own use their owner's level. If your NPCs alre
 - **Mana:** only returns on a **Long Rest** or Full Rest, not on short rests or other events.
 - Optional: NPC Mana refills when combat ends (off by default, because NPCs do not rest).
 
-## Installation
+## Saving Throw Points (replaces Grit for characters)
 
-In Foundry, go to **Add-on Modules → Install Module** and paste this into **Manifest URL**:
-
-```
-https://github.com/tylerzmcgrew/dc20-token-improvements/releases/latest/download/module.json
-```
-
-Enable **DC20 V0.10.5 Token Improvements** in your world.
-
-If you used the older **DC20 NPC Mana & Stamina Points** module, disable it. This module replaces it. NPCs that already have its Stamina and Mana keep their values.
+- The Grit row is removed from the character sheet.
+- Characters get **Saving Throw Points**, the same number as their Grit maximum.
+- Spend them with the small `-` / `+` buttons on each Might, Agility, Charisma and Intelligence card. Each point is **+1** to that saving throw (Physical and Mental Save follow automatically).
+- One save can hold at most the Prime Modifier maximum for your level (3, +1 every 5 levels). Going over the limit is simply not allowed.
+- A red badge in the top right of the attributes shows unspent points, like unspent attribute points. Edit mode only lifts the total pool limit.
+- The level up window gets a **Spend Saving Throw Points** section under the attribute points (same look as the attribute spender).
+- The Monster Creator gets a **Saving Throw Bonus** section under the attribute values (type the number, +1 to that save per point; the maximum shown is only a suggestion). It does not change the Trait Value.
 
 ## Settings
 
@@ -69,6 +81,10 @@ If you used the older **DC20 NPC Mana & Stamina Points** module, disable it. Thi
 
 Open an issue at <https://github.com/tylerzmcgrew/dc20-token-improvements/issues> with your Foundry and DC20 system versions and any console errors (F12).
 
+## Changelog
+
+What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+
 ## AI assistance
 
 This module was written with AI assistance (Claude, by Anthropic). The author describes what it should do, tests it in Foundry and maintains it.
@@ -76,13 +92,3 @@ This module was written with AI assistance (Claude, by Anthropic). The author de
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-## Saving Throw Points (replaces Grit for characters)
-
-- The Grit row is removed from the character sheet.
-- Characters get **Saving Throw Points**, the same number as their Grit maximum.
-- Spend them with the small `-` / `+` buttons on each Might, Agility, Charisma and Intelligence card. Each point is **+1** to that saving throw (Physical and Mental Save follow automatically).
-- One save can hold at most the Prime Modifier maximum for your level (3, +1 every 5 levels). Going over the limit is simply not allowed.
-- A red badge in the top right of the attributes shows unspent points, like unspent attribute points. Edit mode only lifts the total pool limit.
-- The level up window gets a **Spend Saving Throw Points** section under the attribute points (same look as the attribute spender).
-- The Monster Creator gets a **Saving Throw Bonus** section under the attribute values (type the number, +1 to that save per point; the maximum shown is only a suggestion). It does not change the Trait Value.
