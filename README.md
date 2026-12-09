@@ -77,6 +77,10 @@ Companions with no level of their own use their owner's level. If your NPCs alre
 - The module works by wrapping a few DC20 system methods (damage calculation, end of turn and refresh events). It is built for DC20 system 0.10.7.1 and may need an update for other system versions.
 - Damage scaling only affects the damage that DC20 calculates for attack rolls against targets. Manual damage entries are not changed.
 
+## Translations
+
+All the module's text is in [`lang/en.json`](lang/en.json). To translate it, copy that file (for example to `lang/de.json`), translate the text on the right of each line (keep the words in `{braces}` as they are), and open a pull request or an issue with the file.
+
 ## Support
 
 Open an issue at <https://github.com/tylerzmcgrew/dc20-token-improvements/issues> with your Foundry and DC20 system versions and any console errors (F12).

@@ -33,5 +33,12 @@
   "download": "https://github.com/tylerzmcgrew/dc20-token-improvements/releases/download/v1.0.0/dc20-token-improvements.zip",
   "bugs": "https://github.com/tylerzmcgrew/dc20-token-improvements/issues",
   "changelog": "https://github.com/tylerzmcgrew/dc20-token-improvements/blob/main/CHANGELOG.md",
-  "license": "https://github.com/tylerzmcgrew/dc20-token-improvements/blob/main/LICENSE"
+  "license": "https://github.com/tylerzmcgrew/dc20-token-improvements/blob/main/LICENSE",
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
 }

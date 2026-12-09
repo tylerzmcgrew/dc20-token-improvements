@@ -1,4 +1,4 @@
-import { MOD, setting } from "./settings.js";
+import { MOD, setting, t } from "./settings.js";
 
 /**
  * Level based damage scaling (DC20 V0.11).
@@ -98,7 +98,7 @@ function withScaledFormulas(target, calcData, fn) {
     backups.push({ modified, value: modified.value, source: modified.source });
     modified.value += delta;
     // Always leave a note so it is visible in the damage tooltip that scaling ran (level 0 counts as levels 1-4).
-    modified.source = `${modified.source} [Level scaling: level ${Math.floor(Number(level) || 0)}, x${step}, tier ${tier}${delta ? `, ${delta > 0 ? "+" : "-"}${Math.abs(delta)}` : ""}]`;
+    modified.source = `${modified.source} [${t("Damage.Note", { level: Math.floor(Number(level) || 0), step, tier })}${delta ? `, ${delta > 0 ? "+" : "-"}${Math.abs(delta)}` : ""}]`;
   }
 
   const restore = () => backups.forEach(b => { b.modified.value = b.value; b.modified.source = b.source; });

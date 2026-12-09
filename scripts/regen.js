@@ -1,4 +1,4 @@
-import { MOD, setting } from "./settings.js";
+import { MOD, setting, t } from "./settings.js";
 
 /**
  * V0.11 style regeneration.
@@ -17,7 +17,7 @@ async function regainStamina(actor) {
   await sp.regain(halfUp(sp.max));
   const after = actor.resources?.stamina?.value ?? before;
   if (after > before && game.user.isGM) {
-    ui.notifications.info(`${actor.name} regained ${after - before} Stamina at the end of their turn.`);
+    ui.notifications.info(t("Notes.Regained", { name: actor.name, amount: after - before }));
   }
 }
 

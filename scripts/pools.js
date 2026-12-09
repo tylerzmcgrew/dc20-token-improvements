@@ -1,15 +1,15 @@
-import { MOD, setting } from "./settings.js";
+import { MOD, setting, t } from "./settings.js";
 
 /** Stamina and Mana pools for NPCs. They are stored as DC20 "custom resources" with the keys
  *  "stamina" and "mana", so maneuvers and spells that cost SP / MP spend from them. */
 
 export const POOLS = {
   stamina: {
-    key: "stamina", label: "Stamina Points", short: "SP", icon: "fa-hand-fist", color: "#df7a00",
+    key: "stamina", get label() { return t("Pools.Stamina"); }, get short() { return t("Pools.StaminaShort"); }, icon: "fa-hand-fist", color: "#df7a00",
     img: "systems/dc20rpg/images/sheet/header/stamina.svg"
   },
   mana: {
-    key: "mana", label: "Mana Points", short: "MP", icon: "fa-star", color: "#00a8ff",
+    key: "mana", get label() { return t("Pools.Mana"); }, get short() { return t("Pools.ManaShort"); }, icon: "fa-star", color: "#00a8ff",
     img: "systems/dc20rpg/images/sheet/header/mana.svg"
   }
 };

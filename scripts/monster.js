@@ -1,11 +1,11 @@
-import { MOD } from "./settings.js";
+import { MOD, t } from "./settings.js";
 import { SAVE_KEYS } from "./saves.js";
 
 /**
  * Monster Creator: a "Saving Throw Bonus" section under the attribute values.
  * It only adds to the monster's saves and does not change the Trait Value. The maximum shown is a suggestion.
  */
-const LABELS = { mig: "MIG", agi: "AGI", cha: "CHA", int: "INT" };
+const LABELS = { mig: "Attr.MIG", agi: "Attr.AGI", cha: "Attr.CHA", int: "Attr.INT" };
 
 function maxPoints(app) {
   const level = Math.floor(Number(app.data?.level) || 0);
@@ -31,7 +31,7 @@ function decorate(app, element) {
   const max = maxPoints(app);
 
   // Same layout as the attribute fields above. The maximum is only a suggestion.
-  const cell = key => `<label>${LABELS[key]} Save (Max ${max})</label>
+  const cell = key => `<label>${t("Monster.Save", { attr: t(LABELS[key]), max })}</label>
     <input type="number" class="ti-mc-input" data-ti-key="${key}" value="${app._tiSaves[key]}"/>`;
   const block = document.createElement("div");
   block.className = "ti-mc-saves";

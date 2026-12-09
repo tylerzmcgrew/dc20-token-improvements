@@ -1,13 +1,13 @@
-import { MOD } from "./settings.js";
+import { MOD, t } from "./settings.js";
 import { POOLS, getPool, enablePool, changePool, regainPool, itemCosts, checkAffordable, isNpcLike } from "./pools.js";
 
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 const open = new Map();
 
 const GROUPS = [
-  { type: "maneuver", title: "Maneuvers" },
-  { type: "spell", title: "Spells" },
-  { type: "other", title: "Other Abilities" }
+  { type: "maneuver", title: "Abilities.Maneuvers" },
+  { type: "spell", title: "Abilities.Spells" },
+  { type: "other", title: "Abilities.Other" }
 ];
 
 /** A window listing an NPC's maneuvers and spells with their costs and a Use button. */
@@ -15,7 +15,7 @@ export class AbilitiesApp extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS = {
     classes: ["ti-abilities-app"],
     position: { width: 560, height: 620 },
-    window: { title: "Abilities", resizable: true, icon: "fa-solid fa-wand-sparkles" },
+    window: { title: "DC20TI.Abilities.Title", resizable: true, icon: "fa-solid fa-wand-sparkles" },
     actions: {
       use: AbilitiesApp.onUse,
       info: AbilitiesApp.onInfo,
@@ -43,7 +43,7 @@ export class AbilitiesApp extends foundry.applications.api.ApplicationV2 {
     this._filter = "";
   }
 
-  get title() { return `${this.actor.name} - Abilities`; }
+  get title() { return t("Abilities.WindowTitle", { name: this.actor.name }); }
 
   async close(options) {
     open.delete(this.actor.uuid);
@@ -85,32 +85,32 @@ export class AbilitiesApp extends foundry.applications.api.ApplicationV2 {
       const pool = getPool(actor, key);
       const def = POOLS[key];
       if (!pool) {
-        return `<button type="button" class="ti-enable" data-action="enable" data-key="${key}" style="border-color:${def.color}"><i class="fa-solid ${def.icon}" style="color:${def.color}"></i> Add ${esc(def.label)}</button>`;
+        return `<button type="button" class="ti-enable" data-action="enable" data-key="${key}" style="border-color:${def.color}"><i class="fa-solid ${def.icon}" style="color:${def.color}"></i> ${t("Abilities.Add", { label: esc(def.label) })}</button>`;
       }
       return `<div class="ti-pill" style="border-color:${def.color}" title="${esc(def.label)}">
         <i class="fa-solid ${def.icon}" style="color:${def.color}"></i>
-        <button type="button" class="ti-btn" data-action="change" data-key="${key}" data-delta="-1" title="Spend 1">-</button>
+        <button type="button" class="ti-btn" data-action="change" data-key="${key}" data-delta="-1" title="${t("Res.Spend1")}">-</button>
         <span>${pool.value} / ${pool.max} ${def.short}</span>
-        <button type="button" class="ti-btn" data-action="change" data-key="${key}" data-delta="1" title="Regain 1">+</button>
-        <button type="button" class="ti-btn wide" data-action="regain" data-key="${key}" title="${key === "stamina" ? "Regain half (rounded up)" : "Refill all"}">${key === "stamina" ? "+Half" : "Refill"}</button>
+        <button type="button" class="ti-btn" data-action="change" data-key="${key}" data-delta="1" title="${t("Res.Regain1")}">+</button>
+        <button type="button" class="ti-btn wide" data-action="regain" data-key="${key}" title="${t(key === "stamina" ? "Res.RegainHalf" : "Res.RefillAll")}">${t(key === "stamina" ? "Res.Half" : "Res.Refill")}</button>
       </div>`;
     }).join("");
 
     const groups = this.#collect();
     const body = groups.length ? groups.map(g => `
-      <div class="ti-ab-group">${g.title}</div>
+      <div class="ti-ab-group">${t(g.title)}</div>
       ${g.rows.map(r => this.#row(r)).join("")}`).join("")
-      : `<div class="ti-empty">This NPC has no maneuvers or spells yet.<br>Drag them onto the sheet, or use the buttons below to open the compendiums.</div>`;
+      : `<div class="ti-empty">${t("Abilities.Empty")}</div>`;
 
     el.innerHTML = `
       <div class="ti-ab-top">
         <div class="ti-ab-pools">${pills}</div>
-        <div class="ti-ab-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" class="ti-filter" placeholder="Filter by name" value="${esc(this._filter)}"></div>
+        <div class="ti-ab-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" class="ti-filter" placeholder="${t("Abilities.Filter")}" value="${esc(this._filter)}"></div>
       </div>
       <div class="ti-ab-list">${body}</div>
       <div class="ti-ab-foot">
-        <button type="button" data-action="pack" data-pack="dc20rpg.maneuvers"><i class="fa-solid fa-book-atlas"></i> Maneuver Compendium</button>
-        <button type="button" data-action="pack" data-pack="dc20rpg.spells"><i class="fa-solid fa-book-atlas"></i> Spell Compendium</button>
+        <button type="button" data-action="pack" data-pack="dc20rpg.maneuvers"><i class="fa-solid fa-book-atlas"></i> ${t("Abilities.ManeuverPack")}</button>
+        <button type="button" data-action="pack" data-pack="dc20rpg.spells"><i class="fa-solid fa-book-atlas"></i> ${t("Abilities.SpellPack")}</button>
       </div>`;
     return el;
   }
@@ -118,15 +118,15 @@ export class AbilitiesApp extends foundry.applications.api.ApplicationV2 {
   #row({ item, costs, ok, missing }) {
     const chips = costs.length ? costs.map(c => {
       const bad = missing.some(m => m.key === c.key);
-      const tip = bad ? (missing.find(m => m.key === c.key).reason === "none" ? `${this.actor.name} has no ${c.label}` : `Not enough ${c.label}`) : c.label;
+      const tip = bad ? (missing.find(m => m.key === c.key).reason === "none" ? t("Abilities.HasNo", { name: this.actor.name, label: c.label }) : t("Abilities.NotEnough", { label: c.label })) : c.label;
       return `<span class="ti-chip${bad ? " ti-bad" : ""}" style="background:${c.color}" title="${esc(tip)}">${c.amount} ${esc(c.short)}</span>`;
-    }).join("") : `<span class="ti-chip" style="background:#555">Free</span>`;
+    }).join("") : `<span class="ti-chip" style="background:#555">${t("Abilities.Free")}</span>`;
     const sub = [item.type === "spell" ? (item.system?.spellType ?? "") : "", item.system?.actionType ?? ""].filter(Boolean).join(" · ");
     return `<div class="ti-item${ok ? "" : " ti-locked"}" data-name="${esc(item.name.toLowerCase())}">
-      <img src="${esc(item.img)}" data-action="info" data-item="${item.id}" title="Open item">
+      <img src="${esc(item.img)}" data-action="info" data-item="${item.id}" title="${t("Abilities.OpenItem")}">
       <div class="ti-name" data-action="info" data-item="${item.id}">${esc(item.name)}${sub ? `<span class="ti-sub">${esc(sub)}</span>` : ""}</div>
       <div class="ti-costs">${chips}</div>
-      <button type="button" class="ti-use" data-action="use" data-item="${item.id}" ${ok ? "" : 'title="Missing resources"'}><i class="fa-solid fa-dice-d20"></i> Use</button>
+      <button type="button" class="ti-use" data-action="use" data-item="${item.id}" ${ok ? "" : `title="${t("Abilities.Missing")}"`}><i class="fa-solid fa-dice-d20"></i> ${t("Abilities.Use")}</button>
     </div>`;
   }
 
@@ -178,7 +178,7 @@ export class AbilitiesApp extends foundry.applications.api.ApplicationV2 {
   static onPack(event, target) {
     const pack = game.packs.get(target.dataset.pack);
     if (pack) pack.render(true);
-    else ui.notifications.warn("Compendium not found.");
+    else ui.notifications.warn(t("Abilities.NoPack"));
   }
 }
 

@@ -1,4 +1,4 @@
-import { MOD, registerSettings } from "./settings.js";
+import { MOD, registerSettings, t } from "./settings.js";
 import { injectStyles } from "./styles.js";
 import { setupDamageScaling } from "./damage.js";
 import { setupRegeneration } from "./regen.js";
@@ -24,6 +24,6 @@ Hooks.once("ready", () => {
   if (game.system.id !== "dc20rpg") return;
   const old = game.modules.get("dc20-npc-resources");
   if (old?.active && game.user.isGM) {
-    ui.notifications.warn("DC20 V0.10.5 Token Improvements replaces 'DC20 NPC Mana & Stamina Points'. Please disable the old module to avoid double regeneration and duplicate resources.", { permanent: true });
+    ui.notifications.warn(t("Notes.OldModule"), { permanent: true });
   }
 });

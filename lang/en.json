@@ -1,0 +1,115 @@
+{
+  "DC20TI": {
+    "Settings": {
+      "Scaling": {
+        "Name": "Level-Based Damage Scaling",
+        "Hint": "Hit, Heavy, Brutal and Critical hits deal bonus damage by the attacker's level (like DC20 V0.11): levels 1-4 use 1/2/3/4, levels 5-9 use 2/4/6/8, 10-14 use 3/6/9/12, 15-19 use 4/8/12/16 and level 20 uses 5/10/15/20."
+      },
+      "NpcScaling": {
+        "Name": "Scale NPC Damage Too",
+        "Hint": "Also apply level scaling to attacks made by NPCs and companions (using the NPC's Level). Turn off if your NPCs already have damage that is scaled for their level."
+      },
+      "Regen": {
+        "Name": "Stamina Regenerates At End Of Turn",
+        "Hint": "At the end of a combatant's turn they regain half of their maximum Stamina, rounded up (V0.11 martial rule). Applies to characters and NPCs that have Stamina."
+      },
+      "SkipRefill": {
+        "Name": "No Full Stamina Refill At Combat End",
+        "Hint": "While end-of-turn Stamina regeneration is on, skip the system's full Stamina refill when combat ends."
+      },
+      "ManaRest": {
+        "Name": "Mana Returns On Long Rest Only",
+        "Hint": "Mana is only restored by a Long Rest or Full Rest (V0.11 caster rule), not by short rests or other refresh events."
+      },
+      "NpcMana": {
+        "Name": "NPC Mana Refills When Combat Ends",
+        "Hint": "NPCs do not take long rests, so optionally refill their Mana when combat ends. Off by default. You can always refill Mana from the NPC sheet."
+      },
+      "PoolSize": {
+        "Name": "Default NPC Pool Size",
+        "Hint": "Starting maximum when you enable Stamina or Mana on an NPC. You can change it on the NPC sheet afterwards."
+      }
+    },
+    "Pools": {
+      "Stamina": "Stamina Points",
+      "StaminaShort": "SP",
+      "Mana": "Mana Points",
+      "ManaShort": "MP"
+    },
+    "Notes": {
+      "OldModule": "DC20 V0.10.5 Token Improvements replaces 'DC20 NPC Mana & Stamina Points'. Please disable the old module to avoid double regeneration and duplicate resources.",
+      "Regained": "{name} regained {amount} Stamina at the end of their turn."
+    },
+    "Damage": {
+      "Note": "Level scaling: level {level}, x{step}, tier {tier}"
+    },
+    "Attr": {
+      "MIG": "MIG",
+      "AGI": "AGI",
+      "CHA": "CHA",
+      "INT": "INT",
+      "Might": "Might",
+      "Agility": "Agility",
+      "Charisma": "Charisma",
+      "Intelligence": "Intelligence"
+    },
+    "Monster": {
+      "Save": "{attr} Save (Max {max})"
+    },
+    "Abilities": {
+      "Maneuvers": "Maneuvers",
+      "Spells": "Spells",
+      "Other": "Other Abilities",
+      "Title": "Abilities",
+      "WindowTitle": "{name} - Abilities",
+      "Add": "Add {label}",
+      "Empty": "This NPC has no maneuvers or spells yet.<br>Drag them onto the sheet, or use the buttons below to open the compendiums.",
+      "Filter": "Filter by name",
+      "ManeuverPack": "Maneuver Compendium",
+      "SpellPack": "Spell Compendium",
+      "HasNo": "{name} has no {label}",
+      "NotEnough": "Not enough {label}",
+      "Free": "Free",
+      "OpenItem": "Open item",
+      "Missing": "Missing resources",
+      "Use": "Use",
+      "NoPack": "Compendium not found."
+    },
+    "Res": {
+      "Spend1": "Spend 1",
+      "Regain1": "Regain 1",
+      "RegainHalf": "Regain half (rounded up)",
+      "RefillAll": "Refill all",
+      "Half": "+Half",
+      "Refill": "Refill",
+      "Current": "Current {short}",
+      "Maximum": "Maximum {short}",
+      "Spend1Shift": "Spend 1 (Shift: 5)",
+      "Regain1Shift": "Regain 1 (Shift: 5)",
+      "RemoveFrom": "Remove {label} from this creature",
+      "BrowseManeuvers": "Browse maneuvers",
+      "BrowseSpells": "Browse spells",
+      "Resource": "Resource",
+      "ChangeIcon": "Change icon",
+      "Configure": "Configure {label}",
+      "Remove": "Remove {label}",
+      "AddTitle": "Add Stamina, Mana or a custom resource",
+      "Add": "Add Resource",
+      "Custom": "Custom Resource",
+      "Cancel": "Cancel",
+      "AddTo": "Add resource to {name}",
+      "Choose": "Choose what to add to this creature.",
+      "AddFailed": "Could not add resource: {error}",
+      "BrowseFailed": "Could not open the item browser: {error}",
+      "RemoveTitle": "Remove resource",
+      "RemoveAsk": "Remove {label} from {name}?"
+    },
+    "Saves": {
+      "Left": "Saving Throw Points left to spend",
+      "OnThis": "Saving Throw Points on this save: +{n} (max {max})",
+      "Remove": "Remove a Saving Throw Point",
+      "Add": "Add a Saving Throw Point (+1 to this save)",
+      "Spend": "Spend Saving Throw Points"
+    }
+  }
+}
