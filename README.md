@@ -1,6 +1,6 @@
 # DC20 V0.10.5 Token Improvements
 
-**Version 1.0.0** · Foundry VTT V13 / V14 · DC20 system **0.10.7.1** (rulebook 0.10.5)
+**Version 1.0.1** · Foundry VTT V13 / V14 · DC20 system **0.10.7.1** (rulebook 0.10.5)
 
 A Foundry VTT module for the **DC20 RPG** system (`dc20rpg`) that brings a few DC20 V0.11 ideas to the current rules and gives NPC tokens real resource pools.
 

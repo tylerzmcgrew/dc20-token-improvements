@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1
 
 - All the text is now in a language file (`lang/en.json`), so the module can be translated. Nothing looks different in English.
 
